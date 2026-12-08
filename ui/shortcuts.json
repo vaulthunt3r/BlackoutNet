@@ -1,0 +1,13 @@
+[
+ {"id":"overview","label":"Overview","detail":"Open the network overview.","scope":"window","default":{"code":"Digit1","ctrl":true,"alt":false,"shift":false}},
+ {"id":"devices","label":"Devices","detail":"Open connected devices.","scope":"window","default":{"code":"Digit2","ctrl":true,"alt":false,"shift":false}},
+ {"id":"events","label":"Events","detail":"Open the event log.","scope":"window","default":{"code":"Digit3","ctrl":true,"alt":false,"shift":false}},
+ {"id":"settings","label":"Settings","detail":"Open app settings.","scope":"window","default":{"code":"Comma","ctrl":true,"alt":false,"shift":false}},
+ {"id":"help","label":"Help","detail":"Open the offline guide.","scope":"window","default":{"code":"F1","ctrl":false,"alt":false,"shift":false}},
+ {"id":"sidebar","label":"Collapse / expand sidebar","detail":"Toggle the main navigation.","scope":"window","default":{"code":"KeyB","ctrl":true,"alt":false,"shift":false}},
+ {"id":"adapter","label":"Choose Wi-Fi adapter","detail":"Focus the adapter list on Overview. Stop the network before changing it.","scope":"window","default":{"code":"KeyA","ctrl":true,"alt":false,"shift":true}},
+ {"id":"connect","label":"Connect a device","detail":"Show the QR code and password when the network is running.","scope":"window","default":{"code":"KeyC","ctrl":true,"alt":false,"shift":true}},
+ {"id":"save","label":"Save current settings","detail":"Save the current settings form. Other settings save immediately.","scope":"window","default":{"code":"KeyS","ctrl":true,"alt":false,"shift":false}},
+ {"id":"toggle_network","label":"Start / stop network","detail":"Toggle the BlackoutNet network in the active window. Suggested: Ctrl + Enter. Off by default.","scope":"window","default":null},
+ {"id":"toggle_window","label":"Show / hide BlackoutNet","detail":"Works from other apps while BlackoutNet is open or in the tray. Hides the window when focused. Suggested: Ctrl + Alt + B.","scope":"global","default":null}
+]

@@ -1,0 +1,32 @@
+/* Keep the desktop overview in one screen, without hiding alerts or overflow. */
+:root[data-skin=pixel] .workspace main.overview-page{padding-block:18px}
+.overview-head{min-width:0}
+:root[data-skin=pixel] .overview-head .page-heading{margin-bottom:14px}
+.overview-head .overview-network-controls{margin-bottom:14px}
+.overview-head .overview-adapter-warning{max-width:none}
+:root[data-skin=pixel] .overview-page .metrics-panel{padding-block:10px}
+:root[data-skin=pixel] .overview-page .traffic-panel{margin-top:20px}
+.overview-page .pixel-chart,.overview-page .pixel-chart-empty{height:clamp(132px,calc(100dvh - 650px),174px);min-height:clamp(132px,calc(100dvh - 650px),174px)}
+.overview-bottom{min-width:0}
+:root[data-skin=pixel] .overview-bottom>.panel{margin-top:20px}
+.overview-bottom .pixel-log>div>span:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.overview-bottom .pixel-log>div>span:last-child:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+@media(min-width:900px){
+ .overview-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+ :root[data-skin=pixel] .overview-bottom h2{font-size:11px;max-width:none}
+ .overview-bottom .pixel-device-head,.overview-bottom .pixel-device-security{display:none}
+ .overview-bottom .pixel-device-row{grid-template-columns:minmax(0,1fr) 120px 16px;gap:8px}
+ .overview-bottom .pixel-device-name{gap:6px}
+ .overview-bottom .pixel-device-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ :root[data-skin=pixel] .overview-bottom .pixel-log>div{grid-template-columns:56px 30px minmax(0,1fr);gap:7px;padding-block:6px}
+}
+@media(min-width:1150px){
+ .overview-head{display:grid;grid-template-columns:minmax(0,1fr) 594px;gap:20px;align-items:start}
+ .overview-head .overview-network-controls{container-type:normal}
+ .overview-head .overview-control-row{grid-template-columns:minmax(0,1fr) auto;gap:16px}
+ .overview-head .overview-control-row>.actions{justify-self:end}
+ :root[data-skin=pixel] .overview-head h1{font-size:24px}
+ .overview-head .network-state{flex-wrap:wrap;row-gap:3px;white-space:normal}
+ .overview-head .network-state .host-ip{flex-basis:100%;padding-left:18px}
+ .overview-head .state-separator{display:none}
+}

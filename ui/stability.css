@@ -1,0 +1,7 @@
+.stability-panel {min-width:0}
+.stability-panel p {line-height:1.6}
+.stability-status {color:var(--accent);white-space:nowrap;font-size:12px}
+.stability-actions {flex-wrap:wrap;gap:10px}
+.stability-path {overflow-wrap:anywhere;user-select:text;font-size:12px}
+.stability-panel [role="alert"] {color:var(--danger,#ff9f8e)}
+@media(max-width:850px){.stability-panel .section-heading{flex-wrap:wrap;gap:12px}}
