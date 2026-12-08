@@ -1,0 +1,21 @@
+pub mod automation;
+pub mod capabilities;
+pub mod controller;
+pub mod diagnostics;
+pub mod hardware;
+pub mod installation;
+#[cfg(feature = "wifi-direct")]
+mod direct;
+pub mod ipc;
+pub mod network;
+pub mod notifications;
+pub mod privileges;
+pub mod progress;
+pub mod radio_preparation;
+pub mod settings;
+pub mod shortcuts;
+pub mod system;
+pub mod topology;
+pub mod traffic;
+pub mod telemetry;
+pub mod stability;
