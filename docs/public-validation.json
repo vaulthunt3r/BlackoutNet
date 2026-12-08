@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.25 beta",
+  "preparedDate": "2026-12-08",
+  "status": "prepared locally; not uploaded to GitHub",
+  "baseline": {
+    "date": "2026-12-06",
+    "rustTests": 85,
+    "uiTests": 65,
+    "packagingChecks": 29,
+    "nativeWindowChecks": 18,
+    "nativeSmokeAssertions": 8,
+    "fullRustSuiteRerunOnDecember8": false
+  },
+  "publicRebuild": {
+    "rust": "1.99.1",
+    "target": "x86_64-pc-windows-gnu",
+    "node": "24.19.0",
+    "npm": "12.0.2",
+    "webView2": "158.0.4370.61",
+    "uiTests": 65,
+    "targetedRustFixtureTests": 1,
+    "packagingChecks": 32,
+    "nativeWindowChecks": 18,
+    "nativeSmokeAssertions": 8,
+    "packagingAssertions": [
+      "Installed marker written",
+      "Installed copy has no portable marker",
+      "Installed copy includes the project license",
+      "Windows uninstall registration contains the release version",
+      "Start menu shortcut created",
+      "Optional desktop shortcut created",
+      "installed mode detected by native executable",
+      "installed uses the expected data folder",
+      "installed keeps WebView cache in its data folder",
+      "Upgrade tolerates a temporary Windows file lock",
+      "Upgrade updates uninstall version",
+      "Upgrade replaces the old executable",
+      "Upgrade preserves existing data",
+      "Changing installation mode in place is rejected",
+      "Production setup extracts a portable copy",
+      "Portable copy has no uninstaller",
+      "Portable setup includes the project license",
+      "Extracted offline runtime matches the verified Microsoft package",
+      "portable mode detected by native executable",
+      "portable uses the expected data folder",
+      "portable keeps WebView cache in its data folder",
+      "Bundled UI renders in a hidden native WebView2 window",
+      "Native release uses bundled assets, not a development server",
+      "Portable native WebView2 creates its cache beside the app",
+      "Portable update preserves data (isolated QA mutex)",
+      "Uninstall removes the program",
+      "Uninstall removes the installed license file",
+      "Uninstall removes its Windows entry",
+      "Uninstall removes its installation shortcuts",
+      "Uninstall preserves user data",
+      "Uninstall preserves unknown user files",
+      "Real installed profile settings remain unchanged"
+    ],
+    "nativeSmokeAssertionsDetail": [
+      "EXE product version is 0.4.25",
+      "18 native minimize/restore checks passed",
+      "Packaged controller offers backup recovery for corrupt JSON",
+      "Native startup preserves corrupt settings byte for byte",
+      "Packaged controller offers password replacement after DPAPI failure",
+      "Native startup preserves unreadable protected password",
+      "Native startup preserves the existing backup",
+      "Packaged state includes network status and startup path validation"
+    ]
+  },
+  "dependencies": {
+    "checkedDate": "2026-12-06",
+    "npmKnownVulnerabilities": 0,
+    "rustRegistryPackagesQueried": 254,
+    "remainingRecords": [
+      "chrono unmaintained: tracked separately",
+      "cookie private-cookie fork: Windows not affected; private feature disabled"
+    ],
+    "requeriedOnDecember8": false
+  },
+  "privacy": {
+    "sourceSelection": "Explicit public-file allowlist",
+    "rustBuildPathsRemapped": true,
+    "syntheticAdapterFixture": true,
+    "rawDiagnosticsIncluded": false,
+    "personalSettingsIncluded": false,
+    "knownIdentifiersKeptInPrivateScanOnly": true,
+    "binaryScanFindings": 0,
+    "limitation": "Pattern and known-identifier scans do not guarantee detection of every possible personal datum; raw machine materials are excluded."
+  },
+  "artifactVerification": {
+    "portableEntries": [
+      "BlackoutNet.exe",
+      "WebView2Loader.dll",
+      "LICENSE",
+      "README.md",
+      "portable.mode",
+      "licenses/react-bits.txt",
+      "licenses/third-party.txt",
+      "licenses/silkscreen-OFL.txt",
+      "licenses/nsis.txt"
+    ],
+    "portablePayloadHashesMatch": true,
+    "finalProductionSetupExtracted": true,
+    "setupPayloadHashesMatch": true,
+    "finalReleaseNotesMatch": true,
+    "bundledMicrosoftRuntimeHashVerified": true,
+    "executableSha256": "b08a43e00a72256aca4ee085f3af48e2bebc9e21b55aee9567385000c0f8f70a",
+    "executableSignature": "NotSigned",
+    "setupSignature": "NotSigned"
+  },
+  "limits": {
+    "physicalHosts": 1,
+    "recordedPhoneClients": 1,
+    "hardwareNetworkCycleRerun": false,
+    "phoneConnectivityRerun": false,
+    "batterySoakTested": false,
+    "cleanMachineWebViewInstallTested": false,
+    "visibleToastRetested": false,
+    "gitHubCiExecuted": false,
+    "independentCleanMsvcBuildVerified": false,
+    "installedUserCopyUpdated": false,
+    "realProfilePreserved": true
+  },
+  "artifacts": [
+    {
+      "file": "BlackoutNet-0.4.25-Setup-x64.exe",
+      "bytes": 218785028,
+      "sha256": "023793b1c303009414662c7af79bd040e6b3a2889703c6c5c3007d39c9e013a9"
+    },
+    {
+      "file": "BlackoutNet-0.4.25-Portable-x64.zip",
+      "bytes": 4044414,
+      "sha256": "feaa8aaff44464f89613f87d2619a024b5eb2fe7c7214a4577ed1b89ffdd9165"
+    }
+  ]
+}
