@@ -1,0 +1,14 @@
+{
+  "nsis": {
+    "version": "3.13",
+    "url": "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip",
+    "sha256": "BA63DFFC4410EE89193E1CB5A41989991BD77C61068DA17E3156D136B7B0B3D8"
+  },
+  "webview2": {
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/f699d81e-69ce-4b09-aa07-23ff2713045b/MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+    "sha256": "1C401B327FBC7BB9731B4E350A2194F083CBC3EDE46508D52E1CAE6610A39BEA",
+    "bytes": 214884560,
+    "source": "https://go.microsoft.com/fwlink/?linkid=2124701",
+    "verified": "2026-10-28"
+  }
+}
