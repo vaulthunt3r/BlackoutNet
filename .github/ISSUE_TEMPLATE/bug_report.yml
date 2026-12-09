@@ -1,31 +1,31 @@
-name: Ошибка / compatibility report
-description: Сообщение об ошибке без личных данных
+name: Bug or compatibility report
+description: Report a problem without sharing personal data
 body:
   - type: markdown
     attributes:
-      value: Не прикладывайте QR, пароль, settings.json, полные журналы или машинные отчёты. Сначала прочитайте PRIVACY.md.
+      value: Do not attach QR codes, passwords, settings.json, full logs or raw machine reports. Read PRIVACY.md first. Russian reporting guidance is available in CONTRIBUTING.ru.md.
   - type: input
     id: version
     attributes:
-      label: Версия BlackoutNet
+      label: BlackoutNet version
     validations:
       required: true
   - type: textarea
     id: hardware
     attributes:
-      label: Windows/build, модель Wi-Fi, версия драйвера, режим Hosted/Direct и питание
-      description: Не указывайте имя ПК, серийный номер, MAC, GUID или SSID.
+      label: Windows/build, Wi-Fi model, driver version, Hosted/Direct mode and power source
+      description: Omit the computer name, serial number, MAC, GUID and SSID.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Шаги, ожидаемый и фактический результат
-      description: Отдельно укажите старт AP, получение IP клиентом и реальную передачу данных. Неизвестное обозначьте как непроверенное.
+      label: Steps, expected result and actual result
+      description: Report access-point startup, client IP assignment and actual data transfer separately. Mark unknown results as untested.
     validations:
       required: true
   - type: textarea
     id: error
     attributes:
-      label: Краткий текст ошибки и длительность до сбоя
-      description: Удалите адреса, пути, имена и другие идентификаторы. Полный диагностический архив не нужен.
+      label: Short error message and time until failure
+      description: Remove addresses, paths, names and other identifiers. Do not attach a full diagnostic archive.
