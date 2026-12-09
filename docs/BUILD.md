@@ -1,17 +1,20 @@
-# Сборка и проверки
+# Building and testing
 
-Исходники предназначены для Windows x64. Публичный бинарник собран Rust 1.99.1
-для `x86_64-pc-windows-gnu`; Node 24.19.0 / npm 12.0.2. Версии зависимостей
-зафиксированы в Cargo.lock и package-lock.json. Байт-в-байт воспроизводимость не заявляется.
+English | [Russian](BUILD.ru.md)
 
-## Стандартная среда Windows
+The source targets Windows x64. The public binary was built with Rust 1.99.1 for
+`x86_64-pc-windows-gnu`, using Node 24.19.0 / npm 12.0.2. Dependency versions are
+locked in Cargo.lock and package-lock.json. Byte-for-byte reproducibility is not claimed.
 
-Для нового рабочего места: Rust/rustup, Node.js 24.19.0, Microsoft C++ Build Tools
-с Desktop development with C++, Windows SDK и WebView2 Runtime. Это обычные
-[требования Tauri для Windows](https://v2.tauri.app/start/prerequisites/#windows).
-`rust-toolchain.toml` фиксирует Rust 1.99.1. Рекомендуемый путь разработчика —
-MSVC x64. Он описан в CI, но удалённый CI и чистая MSVC-сборка ещё не выполнены;
-не считайте их частью аппаратной сертификации или уже пройденными проверками.
+## Standard Windows environment
+
+Install Rust/rustup, Node.js 24.19.0, Microsoft C++ Build Tools with **Desktop
+development with C++**, the Windows SDK and WebView2 Runtime. See the
+[Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
+`rust-toolchain.toml` pins Rust 1.99.1. MSVC x64 is the recommended developer target.
+The [first GitHub CI run](https://github.com/vaulthunt3r/BlackoutNet/actions/runs/48135709191)
+passed on `windows-2022` on 8 December, including an MSVC release build. This checks
+the source build and software tests, not Wi-Fi hardware compatibility.
 
 ```powershell
 npm ci
@@ -22,44 +25,45 @@ cargo test --locked --lib --bin blackoutnet
 ./scripts/build-installer.ps1
 ```
 
-Команды выполняются из корня репозитория в PowerShell 7. `build.ps1` использует
-инструменты из PATH и не требует частной установки компилятора. Для GNU можно
-указать `-Target x86_64-pc-windows-gnu`; сначала установите этот target и MinGW-w64.
-Нативная часть Windows-only. Linux/macOS сборка здесь не поддержана.
+Run these commands from the repository root in PowerShell 7. `build.ps1` uses tools
+from PATH and does not require a private compiler installation. For GNU, pass
+`-Target x86_64-pc-windows-gnu` after installing that target and MinGW-w64. The native
+application is Windows-only; Linux/macOS builds are not supported here.
 
-`npm test` строит frontend и запускает Playwright. По умолчанию используется
-Chromium, установленный Playwright. `BLACKOUTNET_TEST_BROWSER` задаёт явный путь
-к браузеру; локальный `.tools/playwright` используется только при наличии.
+`npm test` builds the frontend and runs Playwright. It uses Playwright's Chromium
+by default. `BLACKOUTNET_TEST_BROWSER` specifies an explicit browser path; a local
+`.tools/playwright` installation is used only when present.
 
-## Пакеты
+## Packages
 
-`build.ps1 -Package` создаёт portable ZIP и каталог приложения в `dist`.
-`build-installer.ps1` загружает NSIS и Microsoft WebView2 по закреплённым URL и
-SHA-256 из `installer/dependencies.json`, проверяет подпись Microsoft и создаёт
-Setup. Первый запуск требует сети; WebView2-пакет имеет большой размер.
+`build.ps1 -Package` creates a portable ZIP and unpacked application directory in
+`dist`. `build-installer.ps1` downloads NSIS and Microsoft WebView2 using the pinned
+URLs and SHA-256 hashes in `installer/dependencies.json`, checks the Microsoft
+signature and builds Setup. The first run needs network access; the WebView2
+package is large.
 
-MSVC может статически связывать WebView2 loader; GNU-сборке требуется соседний
-`WebView2Loader.dll`. Упаковка включает DLL, если она присутствует в папке бинарника.
-Состав пакета задан явно. Приватные настройки и отчёты туда не копируются.
-LICENSE проекта и notices третьих сторон должны оставаться в дистрибутиве.
+MSVC can link the WebView2 loader statically; GNU requires `WebView2Loader.dll`
+beside the executable. Packaging includes that DLL when it is present in the binary
+directory. Package contents are explicitly listed. Private settings and reports
+are not copied. Keep the project LICENSE and third-party notices in the distribution.
 
-Обновление pin WebView2 требует проверки источника, хеша и подписи, а не только
-замены числа. Пакеты не подписываются сертификатом проекта в этой beta.
+Changing the WebView2 pin requires checking its source, hash and signature rather
+than merely replacing a version number. Packages are unsigned in this beta.
 
-## Границы проверок
+## Validation limits
 
-- Rust library/desktop и Playwright используют преимущественно искусственные
-  входные состояния. Они не создают реальную точку доступа.
-- `cargo test --locked` дополнительно собирает read-only Windows diagnostics
-  в игнорируемый `checks/windows-diagnostics`. Этот файл может содержать личные данные.
-- `scripts/check-packaging.ps1` — локальная QA-проверка установки, обновления,
-  portable и удаления. Нужны оба установщика (обычный и `-QA`), уже установленный
-  WebView2 и предыдущий unpacked 0.4.24 в `dist/BlackoutNet-0.4.24` либо явно заданный
-  `-PreviousDistributionRoot`. Она создаёт тестовые ярлыки и запись удаления Windows.
-- `scripts/check-public-tree.mjs` проверяет публичный набор файлов. Он не заменяет
-  ручную проверку сообщений, скриншотов и архивов.
-- Настройка `.github/workflows/checks.yml` выполняет software checks и сборку,
-  имеет только read-доступ к репозиторию и не публикует релизы автоматически.
-  На этапе подготовки её первый GitHub-запуск ещё не состоялся.
+- Rust library/desktop and Playwright tests mostly use synthetic inputs. They do
+  not create a real access point.
+- `cargo test --locked` additionally collects read-only Windows diagnostics under
+  the ignored `checks/windows-diagnostics` directory. These files may contain personal data.
+- `scripts/check-packaging.ps1` checks installation, upgrade, portable mode and
+  uninstallation locally. It requires both regular and `-QA` installers, an existing
+  WebView2 installation and unpacked 0.4.24 in `dist/BlackoutNet-0.4.24`, or an explicit
+  `-PreviousDistributionRoot`. It creates test shortcuts and a Windows uninstall entry.
+- `scripts/check-public-tree.mjs` checks the public file set. It does not replace
+  manual review of messages, screenshots and archives.
+- `.github/workflows/checks.yml` runs software checks and a build, has read-only
+  repository permissions and does not publish releases automatically. The initial
+  run passed; later changes need their own check results.
 
-Аппаратная матрица и непроверенные сценарии: [COMPATIBILITY.md](COMPATIBILITY.md).
+Hardware coverage and untested scenarios: [COMPATIBILITY.md](COMPATIBILITY.md).

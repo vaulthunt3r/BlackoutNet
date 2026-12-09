@@ -1,15 +1,19 @@
-# Дальнейшие работы
+# Planned work
 
-В 0.4.25 исправлены состояния и уведомления, ожидание engine вынесено из блокировки
-контроллера, добавлены восстановление настроек и проверка пути автозапуска.
+English | [Russian](PUBLIC-ROADMAP.ru.md)
 
-Приоритет следующего этапа — аппаратная надёжность: Intel на батарее, Ralink,
-реальный IP/обмен на телефоне, повторные переключения, сон/пробуждение и USB.
-Затем — ограниченное и отключаемое восстановление после обрыва с понятными журналами.
+Version 0.4.25 fixes state handling and notifications, moves engine waits outside
+the controller lock, and adds settings recovery and startup path validation.
 
-До стабильного 1.0 нужны независимый тест на другом ПК, чистая сборка и первый
-успешный GitHub CI, проверка WebView2 на чистой Windows, нескольких аккаунтов,
-стратегия подписи и завершение перехода с неподдерживаемого chrono.
+The next priority is hardware reliability: Intel on battery, Ralink, actual phone
+IP assignment and traffic, repeated adapter switching, sleep/resume and USB changes.
+Then add bounded, optional recovery after interruptions, with understandable logs.
 
-История устройств, CLI и удобный доступ к локальным сервисам — возможные дальнейшие
-расширения. Это планы, а не функции, обещанные текущей beta.
+The [first GitHub CI run](https://github.com/vaulthunt3r/BlackoutNet/actions/runs/48135709191)
+passed on 8 December 2026, including an MSVC x64 release build. Before stable 1.0,
+independent hardware testing on another PC, clean-Windows WebView2 installation,
+multiple-account checks, a signing strategy and migration away from the unmaintained
+chrono dependency are still needed.
+
+Device history, a CLI and convenient access to local services are possible later
+extensions. These are plans, not features promised by the current beta.
