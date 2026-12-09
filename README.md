@@ -1,79 +1,83 @@
 # BlackoutNet
 
-**Локальная Wi-Fi-сеть на Windows без роутера и источника интернета для раздачи.**
-Local Wi-Fi for compatible Windows adapters. Experimental beta; limited hardware coverage.
+English | [Russian](README.ru.md)
 
-BlackoutNet создаёт локальную точку доступа для телефона или другого клиента.
-Для передачи файлов, игр и локальных сервисов нужны соответствующие приложения.
-BlackoutNet не содержит собственного файлового сервера и не настраивает раздачу интернета.
+**Local Wi-Fi on Windows without a router or an internet connection to share.**
+Experimental beta for compatible Windows adapters, with limited hardware coverage.
 
-## Статус: 0.4.25 beta
+BlackoutNet creates a local access point for a phone or another client. Use your
+own applications for file transfers, games and local services. BlackoutNet does
+not include a file server or configure internet sharing.
 
-Это выпуск для ограниченного тестирования, а не обещание работы на любом Wi-Fi.
-Сохранённые аппаратные результаты относятся к **одному ПК, двум адаптерам и одному
-телефону**. Модель и версия ОС телефона в этих записях не зафиксированы.
+## Status: 0.4.25 beta
 
-| Проверенная связка | Что подтверждено | Основное ограничение |
+This release is intended for limited testing. Compatibility with every Wi-Fi
+adapter is not guaranteed. Recorded hardware results cover **one PC, two adapters
+and one phone**. The phone model and OS version were not recorded.
+
+| Tested configuration | Confirmed behavior | Main limitation |
 | --- | --- | --- |
-| Windows 11 IoT Enterprise LTSC x64, build 26100 | Интерфейс, установщик, portable, окна и программные тесты | Другие редакции/сборки Windows отдельно не проверялись |
-| Ralink/MediaTek MT7601U, USB 148F:7601, драйвер 5.1.22.0 | Hosted Network: запуск/остановка, адрес хоста, определение физического адаптера | Нет свежего полного клиентского или длительного теста на 0.4.25 |
-| Intel Wi-Fi 6 AX201 160MHz, драйвер 24.70.0.3 | Wi-Fi Direct: запуск/остановка; подключение телефона и IP подтверждены в 0.4.0 | Были отказы запуска; стабильность на батарее не подтверждена |
+| Windows 11 IoT Enterprise LTSC x64, build 26100 | UI, installer, portable mode, window behavior and software tests | Other Windows editions and builds were not tested separately |
+| Ralink/MediaTek MT7601U, USB 148F:7601, driver 5.1.22.0 | Hosted Network start/stop, host address and physical adapter identification | No fresh full client or extended-session test on 0.4.25 |
+| Intel Wi-Fi 6 AX201 160MHz, driver 24.70.0.3 | Wi-Fi Direct start/stop; a phone connection with an IP address was confirmed in 0.4.0 | Startup failures have occurred; sustained operation on battery is unconfirmed |
 
-**0.4.25 проверена программными тестами и нативными проверками приложения.
-Аппаратный сетевой цикл и подключение телефона на этой версии заново не проверялись.**
-Подробности, даты, успешные и неуспешные случаи: [матрица тестирования](docs/COMPATIBILITY.md).
+**0.4.25 has passed software tests and native application checks. Hardware network
+cycling and phone connectivity were not retested on this version.** Dates,
+successful results and failures are documented in the [test matrix](docs/COMPATIBILITY.md).
 
-## Скачать и запустить
+## Download and run
 
-В разделе **Releases** этого репозитория выбирайте выпуск, помеченный **Pre-release**:
+Open [Releases](https://github.com/vaulthunt3r/BlackoutNet/releases) and choose the
+release marked **Pre-release**:
 
-- `BlackoutNet-0.4.25-Setup-x64.exe` — установка для текущего пользователя или
-  извлечение portable; включает офлайн-установщик Microsoft WebView2.
-- `BlackoutNet-0.4.25-Portable-x64.zip` — компактная portable-версия; WebView2 Runtime
-  должен быть установлен отдельно.
-- `SHA256SUMS.txt` — контрольные суммы. Сравнить: `Get-FileHash <файл> -Algorithm SHA256`.
+- `BlackoutNet-0.4.25-Setup-x64.exe` — per-user installation or portable extraction;
+  includes the offline Microsoft WebView2 installer.
+- `BlackoutNet-0.4.25-Portable-x64.zip` — a smaller portable package; WebView2 Runtime
+  must be installed separately.
+- `SHA256SUMS.txt` — file checksums. Compare with `Get-FileHash <file> -Algorithm SHA256`.
 
-EXE и установщик не подписаны. Установщик допускает Windows 10 x64 и новее,
-но Windows 10 не прошла проверку совместимости. ARM64 и x86 не выпускались.
+The application and installer are unsigned. Setup accepts Windows 10 x64 and later,
+but Windows 10 compatibility has not been tested. ARM64 and x86 builds are not provided.
 
-1. Запустите приложение и выберите доступный Wi-Fi-адаптер.
-2. Проверьте имя сети и пароль в Settings → Network. Нажмите Start network.
-3. Подключите телефон через Connect/QR или системные настройки Wi-Fi.
-   Предупреждение телефона «Без интернета» ожидаемо для локальной сети.
+1. Launch the application and select an available Wi-Fi adapter.
+2. Check the network name and password in **Settings → Network**, then click **Start network**.
+3. Connect your phone using **Connect/QR** or the phone's Wi-Fi settings.
+   A phone warning that the network has no internet is expected for a local network.
 
-Если Windows закрепила виртуальную точку за другим адаптером, включённая по
-умолчанию подготовка может временно прервать основной Wi-Fi и VPN. Её можно
-отключить в Network settings; тогда запуск на выбранном адаптере может не удаться.
-Hosted Network и подготовка оборудования требуют разрешения администратора.
-Обычный интерфейс работает без повышения прав.
+If Windows assigned the virtual access point to a different adapter, the preparation
+step, enabled by default, may temporarily interrupt your main Wi-Fi connection and
+VPN. You can disable it in Network settings, but startup on the selected adapter
+may then fail. Hosted Network and hardware preparation require administrator
+permission. The normal interface runs without elevation.
 
-## Что есть
+## Features
 
-Два сетевых backend: Hosted Network и Wi-Fi Direct; выбор адаптера; QR и пароль;
-список клиентов и доступные счётчики; трей; уведомления; правила автоматического
-запуска; журнал и диагностика; восстановление настроек; встроенная офлайн-справка.
+Hosted Network and Wi-Fi Direct backends; adapter selection; QR and password
+display; connected clients and available traffic counters; system tray controls;
+notifications; automatic startup rules; logs and diagnostics; settings recovery;
+and bundled offline help.
 
-## Что не подтверждено или отсутствует
+## Unverified behavior and missing features
 
-- Длительные сессии Intel на батарее, сон/пробуждение, массовое подключение клиентов
-  и совместимость с другими моделями адаптеров не подтверждены.
-- Обрывы Intel на батарее остаются известной проблемой наблюдений. Причина и
-  устойчивое исправление не установлены; автоматического восстановления AP нет.
-- В ранних тестах Intel стартовал только после восстановления адаптера; в 0.4.9
-  один проход переключения потребовал повторной попытки.
-- Нет собственного обмена файлами, интернет-шлюза, RSSI клиентов, ручной настройки
-  канала или обещанной максимальной скорости/числа клиентов.
-- Положительный статус AP не доказывает выдачу адреса телефону или прохождение
-  TCP/UDP-трафика. Тайм-аут ping сам по себе не доказывает отключение клиента.
+- Long Intel battery sessions, sleep/resume, heavy multi-client use and compatibility
+  with other adapter models remain unverified.
+- Intel interruptions on battery remain a reported issue. Their cause and a lasting
+  fix have not been established. Automatic access-point recovery is not implemented.
+- Early Intel tests required adapter recovery before startup; one 0.4.9 crossover
+  test required a retry.
+- There is no built-in file transfer service, internet gateway, per-client RSSI,
+  manual channel selection or guaranteed maximum speed/client count.
+- A running access point does not prove that a phone received an address or that
+  TCP/UDP traffic works. A ping timeout alone does not prove a client disconnected.
 
-## Документация
+## Documentation
 
-- [Тестирование и совместимость](docs/COMPATIBILITY.md)
-- [Сборка и проверки](docs/BUILD.md)
-- [Личные данные и отчёты](PRIVACY.md)
-- [Изменения 0.4.25](docs/release-0.4.25.md)
-- [Архитектура](docs/architecture.md), [дальнейшие работы](docs/PUBLIC-ROADMAP.md)
-- [Сообщить о проблеме](CONTRIBUTING.md), [безопасность](SECURITY.md)
+- [Testing and compatibility](docs/COMPATIBILITY.md)
+- [Building and testing](docs/BUILD.md)
+- [Personal data and reports](PRIVACY.md)
+- [Changes in 0.4.25](docs/release-0.4.25.md)
+- [Architecture](docs/architecture.md) and [planned work](docs/PUBLIC-ROADMAP.md)
+- [Reporting bugs and contributing](CONTRIBUTING.md), [security](SECURITY.md)
 
-Лицензия проекта — [MIT](LICENSE). Компоненты и шрифты третьих сторон сохраняют
-свои лицензии в [licenses](licenses/README.md).
+The project is licensed under [MIT](LICENSE). Third-party components and fonts
+retain their own licenses in [licenses](licenses/README.md).

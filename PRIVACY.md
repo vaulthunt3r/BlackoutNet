@@ -1,30 +1,33 @@
-# Личные данные
+# Personal data
 
-Публичный репозиторий содержит исходники, синтетические тесты и обезличенные
-сводки. В него не входят рабочие настройки, резервные копии, QR с паролями,
-MAC/IP устройств, имена ПК и пользователей, сетевые профили, события Windows,
-дампы, сохранённые браузерные данные или локальные отчёты.
+English | [Russian](PRIVACY.ru.md)
 
-Приложение хранит настройки локально: установленная копия — в профиле пользователя,
-portable — в `data` рядом с EXE. Пароль защищён Windows DPAPI для текущего аккаунта.
-Шифрование пароля не делает весь `settings.json` безопасным для публикации:
-там остаются имя сети, выбранные адаптеры и пользовательские названия.
+The public repository contains source code, synthetic tests and sanitized
+summaries. It excludes working settings, backups, password QR codes, actual device
+MAC/IP addresses, computer and user names, network profiles, Windows event records,
+dumps, stored browser data and local reports.
 
-Локальные журналы и диагностические отчёты могут содержать пути, SSID, адреса
-устройств, сведения об интерфейсах, питании и событиях Windows. Приложение маскирует
-известный пароль, но это не универсальный обезличиватель. Отчёты автоматически
-не отправляются; перед ручной отправкой требуется просмотр.
+The application stores settings locally: an installed copy uses the user profile,
+and a portable copy uses `data` beside the executable. Windows DPAPI protects the
+password for the current account. Password encryption does not make the entire
+`settings.json` safe to publish: it still contains the network name, selected
+adapters and custom labels.
 
-В публичный issue достаточно версии приложения, редакции/build Windows, модели
-Wi-Fi, версии драйвера, режима Hosted/Direct, питания, шагов и текста ошибки.
-Не прикладывайте `data`, `checks`, полный журнал, QR, скриншот пароля или экспорт
-Windows без предварительного удаления идентификаторов. Вместо MAC/IP/SSID
-используйте стабильные метки «клиент A», «сеть A», «адаптер A».
+Local logs and diagnostic reports may contain paths, SSIDs, device addresses,
+interface information, power state and Windows events. The application masks the
+known password, but it is not a general-purpose anonymizer. Reports are not sent
+automatically; review them before sharing them manually.
 
-Установщик сохраняет пользовательские данные при обновлении и удалении программы.
-Удаление программы не равно удалению настроек и журналов.
+A public issue normally needs only the application version, Windows edition/build,
+Wi-Fi model, driver version, Hosted/Direct mode, power source, steps and error text.
+Do not attach `data`, `checks`, a full log, a QR code, a password screenshot or a
+Windows export without first removing identifiers. Replace MAC/IP/SSID values
+with consistent labels such as "client A", "network A" and "adapter A".
 
-Публичные сборки компилируются с заменой локальных путей Rust. Проверяется состав
-ZIP и наличие локальных путей/известных идентификаторов в исходниках и бинарниках.
-Автоматический поиск по шаблонам не гарантирует обнаружения любых личных данных;
-поэтому исходные машинные материалы исключаются по списку разрешённых файлов.
+Setup preserves user data during upgrades and uninstallation. Removing the program
+does not remove its settings and logs.
+
+Public builds remap local Rust build paths. Checks cover ZIP contents and local
+paths/known identifiers in source files and binaries. Pattern matching cannot
+guarantee detection of every possible personal datum, so raw machine materials
+are excluded using an explicit public-file allowlist.
